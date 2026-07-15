@@ -1,0 +1,44 @@
+Operating Systems and Threads
+
+A thread is the smallest unit of execution within a process.
+Threads share the same memory space unlike processes.
+
+Thread Pool Pattern:
+Instead of creating a new thread for each task, a thread pool
+maintains a fixed number of worker threads that pull tasks
+from a shared queue. This amortizes the cost of thread creation.
+
+Producer-Consumer Problem:
+One or more producers generate tasks and push them onto a
+shared buffer (queue). One or more consumers pop and process
+these tasks. The queue must be thread-safe using mutexes and
+condition variables to avoid race conditions and busy waiting.
+
+Mutex and Condition Variables:
+A mutex ensures mutual exclusion — only one thread at a time
+can hold the lock and access the critical section.
+A condition variable allows threads to sleep and be woken up
+when a condition changes, avoiding busy-waiting (spinning).
+
+Deadlock Prevention:
+1. Acquire locks in a consistent order
+2. Use lock timeouts
+3. Avoid nested locks where possible
+4. Use RAII lock guards
+
+Inverted Index:
+An inverted index maps words to the documents (files) that
+contain them. This is the core data structure behind search
+engines like Lucene, Elasticsearch, and Google.
+
+Structure:
+  "thread" → [os.txt (freq:12), thread.md (freq:7)]
+  "mutex"  → [os.txt (freq:5),  sync.cpp  (freq:3)]
+
+Time Complexity:
+  Build:  O(N * W) where N = files, W = average words per file
+  Lookup: O(1) average with hash map
+  Ranking: O(R log R) where R = result count
+
+Space Complexity:
+  O(total unique words × average files per word)
